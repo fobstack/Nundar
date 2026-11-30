@@ -944,3 +944,15 @@ Two ticks of Mallok's scheduled handler, run by hand on the local Worker (`/cdn-
 - Two schema migrations of Mallok's run on the first request. Neither touches a `p_shop_` table.
 
 Nothing in the list of what is not built on plugin API 2, or in the known limits of `CLAUDE.md`, was lifted by this release, apart from the honest report of a failed purge.
+
+**The admin, looked at in a browser (2026-11-30).** rc.12 rebuilt the admin, so the shop's panels were gone through by hand on `npm run preview`, with the admin in Simplified Chinese, the language the browser asked for:
+
+- *What works.* A variant opens in a side sheet with its values; a SKU another variant has is refused beside the field, with what was typed kept; a stock figure saves and the list shows it. A shipping zone opens the same way, and a country already in another zone is refused with that zone's name. A cart sent as a request for a quote is listed under Inquiries with its lines beneath, "Mark answered" changes its status, and its address is listed under Customers. The empty panels say so. The checkout with an empty cart, and the order lookup in German, are whole.
+- *One thing of the shop's, fixed.* The admin's "add an item" leaves an empty row in a zone's countries, and a save with one was refused as "Not a country code: . Use …". The row is now said to be empty.
+- *The admin speaks Chinese, and the shop does not.* The panels and their columns, the variant and zone forms, the content kinds in the sidebar and their fields are all in English, beside Mallok's own words in Chinese ("全部Inquiries"). rc.12 can take a translation of them — a plugin's `adminCatalogs` in `definePlugin` and a theme's `admin/<language>.json`; Mallok's own inquiry plugin and Atelier carry Chinese ones — though `types/worker.d.ts` does not declare `adminCatalogs` and the changelog lists both under a later release. Neither the shop nor this theme has one yet.
+- *Mallok's, for the owner (M48).*
+  1. A table panel with many columns widens the whole admin page instead of scrolling inside its box: at a window of 1024px the shop's inquiries made the page 1280px wide and customers 1128px, the content slid under the sidebar when it scrolled, and each row's "open" button was off the right edge.
+  2. A row's checkbox and "open" button are named by the row's internal id ("打开 e1ff4754-…"), not by anything a person would recognise, such as the inquiry's number.
+  3. "Add an item" in a list field does not move the focus to the new row, so what is typed next goes to the field that had it.
+  4. A panel's detail sheet titles its fields from column names ("Line Count", "Created At") and prints a timestamp as stored, in ISO form.
+  5. `adminCatalogs` is accepted by `definePlugin` but not in its type.
