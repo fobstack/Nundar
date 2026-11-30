@@ -94,11 +94,26 @@ function check(values: Readonly<Record<string, unknown>>):
   const countries = [
     ...new Set(listed.map((entry) => textOf(entry).toUpperCase())),
   ];
-  const unknown = countries.filter((code) => !isKnownCountry(code));
+  // The admin's "add an item" leaves a blank row behind, and a blank listed
+  // among the unknown codes read "Not a country code: . Use …": it is named
+  // as what it is.
+  const blank = countries.includes('');
+  const unknown = countries.filter(
+    (code) => code !== '' && !isKnownCountry(code),
+  );
   if (countries.length === 0) {
     errors.countries = 'A zone needs at least one country.';
-  } else if (unknown.length > 0) {
-    errors.countries = `Not a country code: ${unknown.join(', ')}. Use the two-letter ISO code, such as DE.`;
+  } else if (unknown.length > 0 || blank) {
+    errors.countries = [
+      unknown.length > 0
+        ? `Not a country code: ${unknown.join(', ')}. Use the two-letter ISO code, such as DE.`
+        : '',
+      blank
+        ? 'One of the countries is empty. Give it a two-letter ISO code, such as DE, or remove it.'
+        : '',
+    ]
+      .filter((part) => part !== '')
+      .join(' ');
   }
 
   const rows = (Array.isArray(values.rates) ? values.rates : []) as RateRow[];
