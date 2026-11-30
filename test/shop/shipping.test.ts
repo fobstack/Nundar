@@ -172,6 +172,24 @@ describe('shipping', () => {
       expect(results[0]?.n).toBe(0);
     });
 
+    it('refuse an empty country row by saying it is empty', async () => {
+      // The admin's "add an item" leaves a blank row, and the message listed
+      // the blank as the unknown code: "Not a country code: . Use …".
+      const errors = await errorsOf(await zone({ countries: ['GB', '  '] }));
+
+      expect(errors.countries).toBe(
+        'One of the countries is empty. Give it a two-letter ISO code, such as DE, or remove it.',
+      );
+    });
+
+    it('name every unknown code, and the empty row besides', async () => {
+      const errors = await errorsOf(await zone({ countries: ['QZ', ''] }));
+
+      expect(errors.countries).toBe(
+        'Not a country code: QZ. Use the two-letter ISO code, such as DE. One of the countries is empty. Give it a two-letter ISO code, such as DE, or remove it.',
+      );
+    });
+
     it('put a country in one zone at most, and say which zone has it', async () => {
       await zone({});
 
