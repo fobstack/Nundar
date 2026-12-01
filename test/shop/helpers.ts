@@ -34,10 +34,12 @@ export async function api(
   method: string,
   path: string,
   body?: unknown,
+  headers: Readonly<Record<string, string>> = {},
 ): Promise<Response> {
   return SELF.fetch(`${ORIGIN}${path}`, {
     method,
     headers: {
+      ...headers,
       authorization: `Bearer ${token}`,
       'content-type': 'application/json',
     },

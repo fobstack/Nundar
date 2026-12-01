@@ -10,6 +10,7 @@
  */
 
 import { defineTheme } from 'mallok/worker';
+import adminZhCnJson from './admin/zh-CN.json';
 import applicationLiquid from './layouts/application.liquid';
 import articleLiquid from './layouts/article.liquid';
 import baseLiquid from './layouts/base.liquid';
@@ -75,4 +76,7 @@ export const nundarTheme = defineTheme(manifest, {
   'locales/de.json': JSON.stringify(deJson),
   'locales/fr.json': JSON.stringify(frJson),
   'locales/es.json': JSON.stringify(esJson),
+  // The admin's words in Simplified Chinese (THEME_FORMAT.md §10.1);
+  // theme.json stays the English.
+  'admin/zh-CN.json': JSON.stringify(adminZhCnJson),
 });

@@ -16,6 +16,7 @@ import {
   definePlugin,
   type PluginContext,
 } from 'mallok/worker';
+import adminZhCn from './admin/zh-CN.json';
 import { exportShopFiles } from './lib/export.js';
 import {
   deleteInquiries,
@@ -63,6 +64,19 @@ import { orderPage } from './routes/order.js';
 import { ordersLink, ordersPage } from './routes/orders.js';
 import { stripeWebhook } from './routes/stripe-webhook.js';
 
+// mallok@0.1.0-rc.12 reads `adminCatalogs` — `definePlugin` refuses a
+// catalog key that names nothing in plugin.json, and the admin lays the
+// catalog for its interface language over the manifest (PLUGIN_API.md §7.8)
+// — but `types/worker.d.ts` does not declare the field, so it is declared
+// here until a Mallok release does.
+declare module 'mallok/worker' {
+  interface PluginImplementation {
+    readonly adminCatalogs?: Readonly<
+      Record<string, Readonly<Record<string, string>>>
+    >;
+  }
+}
+
 async function scheduled(ctx: PluginContext): Promise<void> {
   const outcome = await runScheduledTick(ctx);
   // An idle tick is the common case and says nothing; anything else is worth
@@ -74,6 +88,8 @@ async function scheduled(ctx: PluginContext): Promise<void> {
 
 export const shop = definePlugin({
   manifest,
+  // The admin's words in Simplified Chinese; plugin.json stays the English.
+  adminCatalogs: { 'zh-CN': adminZhCn },
   migrations: [
     { id: 'plugin:shop:0001_shop', sql: shopSql },
     { id: 'plugin:shop:0002_orders', sql: ordersSql },
