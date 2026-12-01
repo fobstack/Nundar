@@ -18,10 +18,12 @@
  */
 
 import { defineTheme } from 'mallok/worker';
+import commerceAdminZhCn from '../theme/admin/zh-CN.json';
 import deJson from '../theme/locales/de.json';
 import enJson from '../theme/locales/en.json';
 import esJson from '../theme/locales/es.json';
 import frJson from '../theme/locales/fr.json';
+import adminZhCn from './admin/zh-CN.json';
 import applicationLiquid from './layouts/application.liquid';
 import articleLiquid from './layouts/article.liquid';
 import baseLiquid from './layouts/base.liquid';
@@ -51,6 +53,21 @@ import pagerLiquid from './partials/pager.liquid';
 import styleLiquid from './partials/style.liquid';
 import titleblockLiquid from './partials/titleblock.liquid';
 import manifest from './theme.json';
+
+/**
+ * The admin's words in Simplified Chinese. The kinds, their fields and the
+ * options are the commerce theme's — the two themes share one contract, so
+ * they are translated once — and what is this theme's own, its description,
+ * is in its own catalog. The commerce theme's scripts are not declared here.
+ */
+const adminZhCnCatalog = {
+  ...Object.fromEntries(
+    Object.entries(commerceAdminZhCn).filter(([key]) =>
+      /^(kinds|groups|options)\./.test(key),
+    ),
+  ),
+  ...adminZhCn,
+};
 
 export const editorialTheme = defineTheme(manifest, {
   'layouts/base.liquid': baseLiquid,
@@ -85,4 +102,5 @@ export const editorialTheme = defineTheme(manifest, {
   'locales/de.json': JSON.stringify(deJson),
   'locales/fr.json': JSON.stringify(frJson),
   'locales/es.json': JSON.stringify(esJson),
+  'admin/zh-CN.json': JSON.stringify(adminZhCnCatalog),
 });
