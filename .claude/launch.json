@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "preview",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "preview"],
+      "port": 8799
+    },
+    {
+      "name": "preview-editorial",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "preview", "--", "--theme", "editorial", "--port", "8800"],
+      "port": 8800
+    }
+  ]
+}
