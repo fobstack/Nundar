@@ -22,6 +22,7 @@ import { api, ensureSite } from './helpers.js';
  */
 
 const catalog = shop.adminCatalogs?.['zh-CN'] ?? {};
+const englishCatalog = shop.adminCatalogs?.en ?? {};
 
 const choicesOf = (field: string): readonly string[] => {
   const variants = manifest.panels.find((panel) => panel.id === 'variants');
@@ -86,6 +87,29 @@ describe('the zh-CN admin catalog of the shop', () => {
   });
 });
 
+describe('the en admin catalog of the shop', () => {
+  // plugin.json is the English. The catalog gives only what plugin.json has
+  // no field for — each panel's text when it has no rows — so that it can
+  // never put a second English word beside one plugin.json declares.
+  const emptyKeys = [...pluginCatalogKeys(manifest).keys].filter((key) =>
+    key.endsWith('.empty'),
+  );
+
+  it("gives every panel's text for when it has no rows", () => {
+    expect(emptyKeys).not.toEqual([]);
+    expect(
+      emptyKeys.filter(
+        (key) =>
+          typeof englishCatalog[key] !== 'string' || englishCatalog[key] === '',
+      ),
+    ).toEqual([]);
+  });
+
+  it('gives nothing else', () => {
+    expect(Object.keys(englishCatalog).sort()).toEqual([...emptyKeys].sort());
+  });
+});
+
 describe('the shop in the admin', () => {
   beforeAll(ensureSite);
 
@@ -132,5 +156,8 @@ describe('the shop in the admin', () => {
     expect(listed.name).toBe(manifest.name);
     const orders = listed.panels?.find((panel) => panel.id === 'orders');
     expect(orders?.label).toBe('Orders');
+    expect(orders?.empty).toBe(
+      'No orders yet. They appear here when a buyer checks out.',
+    );
   });
 });

@@ -16,6 +16,7 @@ import {
   definePlugin,
   type PluginContext,
 } from 'mallok/worker';
+import adminEn from './admin/en.json';
 import adminZhCn from './admin/zh-CN.json';
 import { exportShopFiles } from './lib/export.js';
 import {
@@ -88,8 +89,10 @@ async function scheduled(ctx: PluginContext): Promise<void> {
 
 export const shop = definePlugin({
   manifest,
-  // The admin's words in Simplified Chinese; plugin.json stays the English.
-  adminCatalogs: { 'zh-CN': adminZhCn },
+  // The admin's words. plugin.json is the English, and `en` adds only what
+  // plugin.json has no field for: each panel's text when it has no rows,
+  // which is otherwise Mallok's "Nothing here yet." `zh-CN` is all of it.
+  adminCatalogs: { en: adminEn, 'zh-CN': adminZhCn },
   migrations: [
     { id: 'plugin:shop:0001_shop', sql: shopSql },
     { id: 'plugin:shop:0002_orders', sql: ordersSql },
