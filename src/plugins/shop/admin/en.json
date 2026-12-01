@@ -1,0 +1,10 @@
+{
+  "panels.variants.empty": "This product has no variants yet. Add one to give its SKU a price, a minimum order and stock.",
+  "panels.inquiries.empty": "No inquiries yet. They appear here when a buyer sends the cart as a request for a quote.",
+  "panels.shipping.empty": "No shipping zones yet. Add at least one zone with a rate before buyers can check out.",
+  "panels.orders.empty": "No orders yet. They appear here when a buyer checks out.",
+  "panels.refused-payments.empty": "No refused payments. A payment an order could not take — the order was cancelled, already settled by another payment, or the currency or amount did not match — is listed here until it is refunded.",
+  "panels.customers.empty": "No customers yet. Every email address that has placed an order or sent a quote request appears here.",
+  "panels.sales.empty": "No sales yet. Payments received and refunds made are totalled here by month.",
+  "panels.product-sales.empty": "No sales yet. The products on paid, shipped and delivered orders are totalled here by SKU."
+}
