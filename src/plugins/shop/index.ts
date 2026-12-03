@@ -91,7 +91,9 @@ export const shop = definePlugin({
   manifest,
   // The admin's words. plugin.json is the English, and `en` adds only what
   // plugin.json has no field for: each panel's text when it has no rows,
-  // which is otherwise Mallok's "Nothing here yet." `zh-CN` is all of it.
+  // which is otherwise Mallok's "Nothing here yet.", and a name for each
+  // status a badge column shows, which is otherwise its id. `zh-CN` is all
+  // of it.
   adminCatalogs: { en: adminEn, 'zh-CN': adminZhCn },
   migrations: [
     { id: 'plugin:shop:0001_shop', sql: shopSql },

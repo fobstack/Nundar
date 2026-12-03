@@ -87,26 +87,36 @@ describe('the zh-CN admin catalog of the shop', () => {
   });
 });
 
+/** Every badge value any column can hold, as a catalog key. */
+const BADGE_KEYS = Object.entries(BADGE_VALUES).flatMap(([prefix, values]) =>
+  values.map((value) => `${prefix}${value}`),
+);
+
 describe('the en admin catalog of the shop', () => {
   // plugin.json is the English. The catalog gives only what plugin.json has
-  // no field for — each panel's text when it has no rows — so that it can
-  // never put a second English word beside one plugin.json declares.
+  // no field for — each panel's text when it has no rows, and a name for
+  // each value a badge column holds, which is data rather than a word the
+  // manifest declares — so that it can never put a second English word
+  // beside one plugin.json declares.
   const emptyKeys = [...pluginCatalogKeys(manifest).keys].filter((key) =>
     key.endsWith('.empty'),
   );
+  const given = (key: string) =>
+    typeof englishCatalog[key] === 'string' && englishCatalog[key] !== '';
 
   it("gives every panel's text for when it has no rows", () => {
     expect(emptyKeys).not.toEqual([]);
-    expect(
-      emptyKeys.filter(
-        (key) =>
-          typeof englishCatalog[key] !== 'string' || englishCatalog[key] === '',
-      ),
-    ).toEqual([]);
+    expect(emptyKeys.filter((key) => !given(key))).toEqual([]);
+  });
+
+  it('names every value of every badge column', () => {
+    expect(BADGE_KEYS.filter((key) => !given(key))).toEqual([]);
   });
 
   it('gives nothing else', () => {
-    expect(Object.keys(englishCatalog).sort()).toEqual([...emptyKeys].sort());
+    expect(Object.keys(englishCatalog).sort()).toEqual(
+      [...emptyKeys, ...BADGE_KEYS].sort(),
+    );
   });
 });
 
@@ -159,5 +169,6 @@ describe('the shop in the admin', () => {
     expect(orders?.empty).toBe(
       'No orders yet. They appear here when a buyer checks out.',
     );
+    expect(orders?.values?.status?.pending).toBe('Awaiting payment');
   });
 });
