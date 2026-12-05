@@ -5,7 +5,8 @@ slug: titan-senkschraube-m6
 cover: images/cover.jpg
 gallery:
   - images/cover.jpg
-collection: senkschrauben
+collections:
+  - senkschrauben
 facets:
   Kopfform: Senkkopf
   Gewinde: M6 × 1,0

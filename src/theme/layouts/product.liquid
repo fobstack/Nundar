@@ -1,7 +1,13 @@
 {% layout "layouts/base" %}
 {% block content %}
 <article class="shell detail">
-  {% render "partials/crumbs", via: content.refs.collection %}
+  {%- comment -%}
+    A product may be listed in several collections. Its breadcrumb goes
+    through the first that is published, the one its editor put first; the
+    line above its name links every one of them.
+  {%- endcomment -%}
+  {% assign collections = content.refs.collections %}
+  {% render "partials/crumbs", via: collections.first %}
 
   {% assign shots = content.frontmatter.gallery %}
   {% assign has_gallery = false %}
@@ -26,7 +32,7 @@
     {% endif %}
 
     <div class="buy-box">
-      {% if content.refs.collection %}<p class="eyebrow">{{ content.refs.collection.title }}</p>{% endif %}
+      {% if collections.size > 0 %}<p class="eyebrow">{% for collection in collections %}{% unless forloop.first %}<span aria-hidden="true"> · </span>{% endunless %}<a href="{{ collection.path }}">{{ collection.title }}</a>{% endfor %}</p>{% endif %}
       <h1 class="detail-title">{{ content.title }}</h1>
       {% if content.description != "" %}<p class="detail-lede">{{ content.description }}</p>{% endif %}
 

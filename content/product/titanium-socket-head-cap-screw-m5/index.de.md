@@ -7,7 +7,9 @@ gallery:
   - images/cover.jpg
   - images/set.jpg
   - images/single.jpg
-collection: zylinderschrauben-mit-innensechskant
+collections:
+  - zylinderschrauben-mit-innensechskant
+  - innensechskantschrauben
 facets:
   Kopfform: Zylinderkopf
   Gewinde: M5 × 0,8

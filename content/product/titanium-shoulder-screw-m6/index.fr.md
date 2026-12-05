@@ -5,7 +5,8 @@ slug: vis-titane-a-epaulement-m6
 cover: images/cover.jpg
 gallery:
   - images/cover.jpg
-collection: vis-a-epaulement
+collections:
+  - vis-a-epaulement
 facets:
   Type de tête: À épaulement
   Filetage: M6 × 1,0

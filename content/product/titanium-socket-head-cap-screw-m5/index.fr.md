@@ -7,7 +7,9 @@ gallery:
   - images/cover.jpg
   - images/set.jpg
   - images/single.jpg
-collection: vis-a-tete-cylindrique-six-pans-creux
+collections:
+  - vis-a-tete-cylindrique-six-pans-creux
+  - vis-a-six-pans-creux
 facets:
   Type de tête: Tête cylindrique à six pans creux
   Filetage: M5 × 0,8

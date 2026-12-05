@@ -5,7 +5,8 @@ slug: tornillo-titanio-cabeza-hexagonal-con-brida-m8
 cover: images/cover.jpg
 gallery:
   - images/cover.jpg
-collection: tornillos-de-cabeza-hexagonal
+collections:
+  - tornillos-de-cabeza-hexagonal
 facets:
   Tipo de cabeza: Hexagonal
   Rosca: M8 × 1,25

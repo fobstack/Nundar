@@ -133,7 +133,8 @@ describe('prices on the pages', () => {
       title: 'Cap screw',
       slug: 'cap-screw',
       frontmatter: [
-        'collection: cap-screws',
+        'collections:',
+        '  - cap-screws',
         'facets:',
         '  Thread: M5 × 0.8',
         'sizes:',

@@ -313,14 +313,20 @@ try {
     'the industry page carries no hreflang to its Spanish version',
   );
 
-  const collection = await page('/collections/socket-head-cap-screws');
-  expect(
-    collection.status === 200 &&
-      /<tbody[\s\S]*<\/tbody>/
-        .exec(collection.html)?.[0]
-        .includes(`href="${capScrew}"`),
-    'the collection page does not list its product',
-  );
+  // The cap screw is in two collections, and each lists it.
+  for (const path of [
+    '/collections/socket-head-cap-screws',
+    '/collections/hex-socket-screws',
+  ]) {
+    const collection = await page(path);
+    expect(
+      collection.status === 200 &&
+        /<tbody[\s\S]*<\/tbody>/
+          .exec(collection.html)?.[0]
+          .includes(`href="${capScrew}"`),
+      `the collection page ${path} does not list its product`,
+    );
+  }
 
   const study = await page('/case-studies/orbital-stage-separation-fasteners');
   expect(

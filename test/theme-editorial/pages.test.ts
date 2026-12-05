@@ -190,6 +190,31 @@ describe('the editorial theme', () => {
     expect(german.html).toMatch(/"priceCurrency":"EUR"/);
   });
 
+  it('links every collection a product is in, and leads to it through the first', async () => {
+    const { html } = await get(
+      '/de/products/titan-zylinderschraube-innensechskant-m5',
+    );
+
+    expect(html).toContain(
+      '<p class="meta"><a href="/de/collections/zylinderschrauben-mit-innensechskant">Zylinderschrauben mit Innensechskant</a><span aria-hidden="true"> · </span><a href="/de/collections/innensechskantschrauben">Innensechskantschrauben</a></p>',
+    );
+    const trail = between(html, '<nav class="trail"', '</nav>');
+    expect(trail).toContain(
+      '/de/collections/zylinderschrauben-mit-innensechskant',
+    );
+    expect(trail).not.toContain('/de/collections/innensechskantschrauben');
+
+    // Each collection lists it.
+    for (const path of [
+      '/de/collections/zylinderschrauben-mit-innensechskant',
+      '/de/collections/innensechskantschrauben',
+    ]) {
+      expect((await get(path)).html, path).toContain(
+        'href="/de/products/titan-zylinderschraube-innensechskant-m5"',
+      );
+    }
+  });
+
   it('names each value of a wide table, which a phone draws a row at a time', async () => {
     const product = await get(
       '/de/products/titan-zylinderschraube-innensechskant-m5',

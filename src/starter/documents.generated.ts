@@ -49,82 +49,86 @@ import d44 from '../../content/collection/hex-head-screws/index.de.md';
 import d45 from '../../content/collection/hex-head-screws/index.es.md';
 import d46 from '../../content/collection/hex-head-screws/index.fr.md';
 import d47 from '../../content/collection/hex-head-screws/index.md';
-import d48 from '../../content/collection/shoulder-screws/index.de.md';
-import d49 from '../../content/collection/shoulder-screws/index.es.md';
-import d50 from '../../content/collection/shoulder-screws/index.fr.md';
-import d51 from '../../content/collection/shoulder-screws/index.md';
-import d52 from '../../content/collection/socket-head-cap-screws/index.de.md';
-import d53 from '../../content/collection/socket-head-cap-screws/index.es.md';
-import d54 from '../../content/collection/socket-head-cap-screws/index.fr.md';
-import d55 from '../../content/collection/socket-head-cap-screws/index.md';
-import d56 from '../../content/faq/titanium-grades-and-corrosion/index.de.md';
-import d57 from '../../content/faq/titanium-grades-and-corrosion/index.es.md';
-import d58 from '../../content/faq/titanium-grades-and-corrosion/index.fr.md';
-import d59 from '../../content/faq/titanium-grades-and-corrosion/index.md';
-import d60 from '../../content/faq/tolerances-torque-and-certification/index.de.md';
-import d61 from '../../content/faq/tolerances-torque-and-certification/index.es.md';
-import d62 from '../../content/faq/tolerances-torque-and-certification/index.fr.md';
-import d63 from '../../content/faq/tolerances-torque-and-certification/index.md';
-import d64 from '../../content/page/about/index.de.md';
-import d65 from '../../content/page/about/index.es.md';
-import d66 from '../../content/page/about/index.fr.md';
-import d67 from '../../content/page/about/index.md';
-import d68 from '../../content/page/compliance/index.de.md';
-import d69 from '../../content/page/compliance/index.es.md';
-import d70 from '../../content/page/compliance/index.fr.md';
-import d71 from '../../content/page/compliance/index.md';
-import d72 from '../../content/page/contact/index.de.md';
-import d73 from '../../content/page/contact/index.es.md';
-import d74 from '../../content/page/contact/index.fr.md';
-import d75 from '../../content/page/contact/index.md';
-import d76 from '../../content/page/custom-manufacturing/index.de.md';
-import d77 from '../../content/page/custom-manufacturing/index.es.md';
-import d78 from '../../content/page/custom-manufacturing/index.fr.md';
-import d79 from '../../content/page/custom-manufacturing/index.md';
-import d80 from '../../content/page/material-guide/index.de.md';
-import d81 from '../../content/page/material-guide/index.es.md';
-import d82 from '../../content/page/material-guide/index.fr.md';
-import d83 from '../../content/page/material-guide/index.md';
-import d84 from '../../content/page/privacy/index.de.md';
-import d85 from '../../content/page/privacy/index.es.md';
-import d86 from '../../content/page/privacy/index.fr.md';
-import d87 from '../../content/page/privacy/index.md';
-import d88 from '../../content/page/quality-assurance/index.de.md';
-import d89 from '../../content/page/quality-assurance/index.es.md';
-import d90 from '../../content/page/quality-assurance/index.fr.md';
-import d91 from '../../content/page/quality-assurance/index.md';
-import d92 from '../../content/page/terms/index.de.md';
-import d93 from '../../content/page/terms/index.es.md';
-import d94 from '../../content/page/terms/index.fr.md';
-import d95 from '../../content/page/terms/index.md';
-import d96 from '../../content/product/titanium-button-head-hex-screw-m4/index.de.md';
-import d97 from '../../content/product/titanium-button-head-hex-screw-m4/index.es.md';
-import d98 from '../../content/product/titanium-button-head-hex-screw-m4/index.fr.md';
-import d99 from '../../content/product/titanium-button-head-hex-screw-m4/index.md';
-import d100 from '../../content/product/titanium-button-head-torx-screw-m3/index.de.md';
-import d101 from '../../content/product/titanium-button-head-torx-screw-m3/index.es.md';
-import d102 from '../../content/product/titanium-button-head-torx-screw-m3/index.fr.md';
-import d103 from '../../content/product/titanium-button-head-torx-screw-m3/index.md';
-import d104 from '../../content/product/titanium-countersunk-flat-screw-m6/index.de.md';
-import d105 from '../../content/product/titanium-countersunk-flat-screw-m6/index.es.md';
-import d106 from '../../content/product/titanium-countersunk-flat-screw-m6/index.fr.md';
-import d107 from '../../content/product/titanium-countersunk-flat-screw-m6/index.md';
-import d108 from '../../content/product/titanium-hex-head-flange-bolt-m8/index.de.md';
-import d109 from '../../content/product/titanium-hex-head-flange-bolt-m8/index.es.md';
-import d110 from '../../content/product/titanium-hex-head-flange-bolt-m8/index.fr.md';
-import d111 from '../../content/product/titanium-hex-head-flange-bolt-m8/index.md';
-import d112 from '../../content/product/titanium-shoulder-screw-m6/index.de.md';
-import d113 from '../../content/product/titanium-shoulder-screw-m6/index.es.md';
-import d114 from '../../content/product/titanium-shoulder-screw-m6/index.fr.md';
-import d115 from '../../content/product/titanium-shoulder-screw-m6/index.md';
-import d116 from '../../content/product/titanium-socket-head-cap-screw-m5/index.de.md';
-import d117 from '../../content/product/titanium-socket-head-cap-screw-m5/index.es.md';
-import d118 from '../../content/product/titanium-socket-head-cap-screw-m5/index.fr.md';
-import d119 from '../../content/product/titanium-socket-head-cap-screw-m5/index.md';
-import d120 from '../../content/tool/fastener-calculators/index.de.md';
-import d121 from '../../content/tool/fastener-calculators/index.es.md';
-import d122 from '../../content/tool/fastener-calculators/index.fr.md';
-import d123 from '../../content/tool/fastener-calculators/index.md';
+import d48 from '../../content/collection/hex-socket-screws/index.de.md';
+import d49 from '../../content/collection/hex-socket-screws/index.es.md';
+import d50 from '../../content/collection/hex-socket-screws/index.fr.md';
+import d51 from '../../content/collection/hex-socket-screws/index.md';
+import d52 from '../../content/collection/shoulder-screws/index.de.md';
+import d53 from '../../content/collection/shoulder-screws/index.es.md';
+import d54 from '../../content/collection/shoulder-screws/index.fr.md';
+import d55 from '../../content/collection/shoulder-screws/index.md';
+import d56 from '../../content/collection/socket-head-cap-screws/index.de.md';
+import d57 from '../../content/collection/socket-head-cap-screws/index.es.md';
+import d58 from '../../content/collection/socket-head-cap-screws/index.fr.md';
+import d59 from '../../content/collection/socket-head-cap-screws/index.md';
+import d60 from '../../content/faq/titanium-grades-and-corrosion/index.de.md';
+import d61 from '../../content/faq/titanium-grades-and-corrosion/index.es.md';
+import d62 from '../../content/faq/titanium-grades-and-corrosion/index.fr.md';
+import d63 from '../../content/faq/titanium-grades-and-corrosion/index.md';
+import d64 from '../../content/faq/tolerances-torque-and-certification/index.de.md';
+import d65 from '../../content/faq/tolerances-torque-and-certification/index.es.md';
+import d66 from '../../content/faq/tolerances-torque-and-certification/index.fr.md';
+import d67 from '../../content/faq/tolerances-torque-and-certification/index.md';
+import d68 from '../../content/page/about/index.de.md';
+import d69 from '../../content/page/about/index.es.md';
+import d70 from '../../content/page/about/index.fr.md';
+import d71 from '../../content/page/about/index.md';
+import d72 from '../../content/page/compliance/index.de.md';
+import d73 from '../../content/page/compliance/index.es.md';
+import d74 from '../../content/page/compliance/index.fr.md';
+import d75 from '../../content/page/compliance/index.md';
+import d76 from '../../content/page/contact/index.de.md';
+import d77 from '../../content/page/contact/index.es.md';
+import d78 from '../../content/page/contact/index.fr.md';
+import d79 from '../../content/page/contact/index.md';
+import d80 from '../../content/page/custom-manufacturing/index.de.md';
+import d81 from '../../content/page/custom-manufacturing/index.es.md';
+import d82 from '../../content/page/custom-manufacturing/index.fr.md';
+import d83 from '../../content/page/custom-manufacturing/index.md';
+import d84 from '../../content/page/material-guide/index.de.md';
+import d85 from '../../content/page/material-guide/index.es.md';
+import d86 from '../../content/page/material-guide/index.fr.md';
+import d87 from '../../content/page/material-guide/index.md';
+import d88 from '../../content/page/privacy/index.de.md';
+import d89 from '../../content/page/privacy/index.es.md';
+import d90 from '../../content/page/privacy/index.fr.md';
+import d91 from '../../content/page/privacy/index.md';
+import d92 from '../../content/page/quality-assurance/index.de.md';
+import d93 from '../../content/page/quality-assurance/index.es.md';
+import d94 from '../../content/page/quality-assurance/index.fr.md';
+import d95 from '../../content/page/quality-assurance/index.md';
+import d96 from '../../content/page/terms/index.de.md';
+import d97 from '../../content/page/terms/index.es.md';
+import d98 from '../../content/page/terms/index.fr.md';
+import d99 from '../../content/page/terms/index.md';
+import d100 from '../../content/product/titanium-button-head-hex-screw-m4/index.de.md';
+import d101 from '../../content/product/titanium-button-head-hex-screw-m4/index.es.md';
+import d102 from '../../content/product/titanium-button-head-hex-screw-m4/index.fr.md';
+import d103 from '../../content/product/titanium-button-head-hex-screw-m4/index.md';
+import d104 from '../../content/product/titanium-button-head-torx-screw-m3/index.de.md';
+import d105 from '../../content/product/titanium-button-head-torx-screw-m3/index.es.md';
+import d106 from '../../content/product/titanium-button-head-torx-screw-m3/index.fr.md';
+import d107 from '../../content/product/titanium-button-head-torx-screw-m3/index.md';
+import d108 from '../../content/product/titanium-countersunk-flat-screw-m6/index.de.md';
+import d109 from '../../content/product/titanium-countersunk-flat-screw-m6/index.es.md';
+import d110 from '../../content/product/titanium-countersunk-flat-screw-m6/index.fr.md';
+import d111 from '../../content/product/titanium-countersunk-flat-screw-m6/index.md';
+import d112 from '../../content/product/titanium-hex-head-flange-bolt-m8/index.de.md';
+import d113 from '../../content/product/titanium-hex-head-flange-bolt-m8/index.es.md';
+import d114 from '../../content/product/titanium-hex-head-flange-bolt-m8/index.fr.md';
+import d115 from '../../content/product/titanium-hex-head-flange-bolt-m8/index.md';
+import d116 from '../../content/product/titanium-shoulder-screw-m6/index.de.md';
+import d117 from '../../content/product/titanium-shoulder-screw-m6/index.es.md';
+import d118 from '../../content/product/titanium-shoulder-screw-m6/index.fr.md';
+import d119 from '../../content/product/titanium-shoulder-screw-m6/index.md';
+import d120 from '../../content/product/titanium-socket-head-cap-screw-m5/index.de.md';
+import d121 from '../../content/product/titanium-socket-head-cap-screw-m5/index.es.md';
+import d122 from '../../content/product/titanium-socket-head-cap-screw-m5/index.fr.md';
+import d123 from '../../content/product/titanium-socket-head-cap-screw-m5/index.md';
+import d124 from '../../content/tool/fastener-calculators/index.de.md';
+import d125 from '../../content/tool/fastener-calculators/index.es.md';
+import d126 from '../../content/tool/fastener-calculators/index.fr.md';
+import d127 from '../../content/tool/fastener-calculators/index.md';
 
 export interface SampleBundle {
   readonly kind: string;
@@ -366,362 +370,381 @@ export const SAMPLE_BUNDLES: readonly SampleBundle[] = [
   },
   {
     kind: 'collection',
-    slug: 'shoulder-screws',
+    slug: 'hex-socket-screws',
     markdown: d51,
     translations: {
       de: {
-        slug: 'passschrauben',
+        slug: 'innensechskantschrauben',
         markdown: d48,
       },
       es: {
-        slug: 'tornillos-de-hombro',
+        slug: 'tornillos-de-hexagono-interior',
         markdown: d49,
       },
       fr: {
-        slug: 'vis-a-epaulement',
+        slug: 'vis-a-six-pans-creux',
         markdown: d50,
       },
     },
   },
   {
     kind: 'collection',
-    slug: 'socket-head-cap-screws',
+    slug: 'shoulder-screws',
     markdown: d55,
     translations: {
       de: {
-        slug: 'zylinderschrauben-mit-innensechskant',
+        slug: 'passschrauben',
         markdown: d52,
       },
       es: {
-        slug: 'tornillos-de-cabeza-cilindrica-allen',
+        slug: 'tornillos-de-hombro',
         markdown: d53,
       },
       fr: {
-        slug: 'vis-a-tete-cylindrique-six-pans-creux',
+        slug: 'vis-a-epaulement',
         markdown: d54,
       },
     },
   },
   {
-    kind: 'faq',
-    slug: 'titanium-grades-and-corrosion',
+    kind: 'collection',
+    slug: 'socket-head-cap-screws',
     markdown: d59,
     translations: {
       de: {
-        slug: 'titansorten-und-korrosion',
+        slug: 'zylinderschrauben-mit-innensechskant',
         markdown: d56,
       },
       es: {
-        slug: 'grados-de-titanio-y-corrosion',
+        slug: 'tornillos-de-cabeza-cilindrica-allen',
         markdown: d57,
       },
       fr: {
-        slug: 'nuances-de-titane-et-corrosion',
+        slug: 'vis-a-tete-cylindrique-six-pans-creux',
         markdown: d58,
       },
     },
   },
   {
     kind: 'faq',
-    slug: 'tolerances-torque-and-certification',
+    slug: 'titanium-grades-and-corrosion',
     markdown: d63,
     translations: {
       de: {
-        slug: 'toleranzen-drehmoment-und-zertifikate',
+        slug: 'titansorten-und-korrosion',
         markdown: d60,
       },
       es: {
-        slug: 'tolerancias-par-de-apriete-y-certificacion',
+        slug: 'grados-de-titanio-y-corrosion',
         markdown: d61,
       },
       fr: {
-        slug: 'tolerances-couple-et-certification',
+        slug: 'nuances-de-titane-et-corrosion',
         markdown: d62,
       },
     },
   },
   {
-    kind: 'page',
-    slug: 'about',
+    kind: 'faq',
+    slug: 'tolerances-torque-and-certification',
     markdown: d67,
     translations: {
       de: {
-        slug: 'ueber-uns',
+        slug: 'toleranzen-drehmoment-und-zertifikate',
         markdown: d64,
       },
       es: {
-        slug: 'acerca-de',
+        slug: 'tolerancias-par-de-apriete-y-certificacion',
         markdown: d65,
       },
       fr: {
-        slug: 'a-propos',
+        slug: 'tolerances-couple-et-certification',
         markdown: d66,
       },
     },
   },
   {
     kind: 'page',
-    slug: 'compliance',
+    slug: 'about',
     markdown: d71,
     translations: {
       de: {
-        slug: 'konformitaet',
+        slug: 'ueber-uns',
         markdown: d68,
       },
       es: {
-        slug: 'cumplimiento',
+        slug: 'acerca-de',
         markdown: d69,
       },
       fr: {
-        slug: 'conformite',
+        slug: 'a-propos',
         markdown: d70,
       },
     },
   },
   {
     kind: 'page',
-    slug: 'contact',
+    slug: 'compliance',
     markdown: d75,
     translations: {
       de: {
-        slug: 'kontakt',
+        slug: 'konformitaet',
         markdown: d72,
       },
       es: {
-        slug: 'contacto',
+        slug: 'cumplimiento',
         markdown: d73,
       },
       fr: {
-        slug: 'contact',
+        slug: 'conformite',
         markdown: d74,
       },
     },
   },
   {
     kind: 'page',
-    slug: 'custom-manufacturing',
+    slug: 'contact',
     markdown: d79,
     translations: {
       de: {
-        slug: 'sonderanfertigung',
+        slug: 'kontakt',
         markdown: d76,
       },
       es: {
-        slug: 'fabricacion-a-medida',
+        slug: 'contacto',
         markdown: d77,
       },
       fr: {
-        slug: 'fabrication-sur-mesure',
+        slug: 'contact',
         markdown: d78,
       },
     },
   },
   {
     kind: 'page',
-    slug: 'material-guide',
+    slug: 'custom-manufacturing',
     markdown: d83,
     translations: {
       de: {
-        slug: 'werkstoffleitfaden',
+        slug: 'sonderanfertigung',
         markdown: d80,
       },
       es: {
-        slug: 'guia-de-materiales',
+        slug: 'fabricacion-a-medida',
         markdown: d81,
       },
       fr: {
-        slug: 'guide-des-materiaux',
+        slug: 'fabrication-sur-mesure',
         markdown: d82,
       },
     },
   },
   {
     kind: 'page',
-    slug: 'privacy',
+    slug: 'material-guide',
     markdown: d87,
     translations: {
       de: {
-        slug: 'datenschutz',
+        slug: 'werkstoffleitfaden',
         markdown: d84,
       },
       es: {
-        slug: 'privacidad',
+        slug: 'guia-de-materiales',
         markdown: d85,
       },
       fr: {
-        slug: 'confidentialite',
+        slug: 'guide-des-materiaux',
         markdown: d86,
       },
     },
   },
   {
     kind: 'page',
-    slug: 'quality-assurance',
+    slug: 'privacy',
     markdown: d91,
     translations: {
       de: {
-        slug: 'qualitaetssicherung',
+        slug: 'datenschutz',
         markdown: d88,
       },
       es: {
-        slug: 'aseguramiento-de-calidad',
+        slug: 'privacidad',
         markdown: d89,
       },
       fr: {
-        slug: 'assurance-qualite',
+        slug: 'confidentialite',
         markdown: d90,
       },
     },
   },
   {
     kind: 'page',
-    slug: 'terms',
+    slug: 'quality-assurance',
     markdown: d95,
     translations: {
       de: {
-        slug: 'agb',
+        slug: 'qualitaetssicherung',
         markdown: d92,
       },
       es: {
-        slug: 'terminos-y-condiciones',
+        slug: 'aseguramiento-de-calidad',
         markdown: d93,
       },
       fr: {
-        slug: 'conditions-generales',
+        slug: 'assurance-qualite',
         markdown: d94,
       },
     },
   },
   {
-    kind: 'product',
-    slug: 'titanium-button-head-hex-screw-m4',
+    kind: 'page',
+    slug: 'terms',
     markdown: d99,
     translations: {
       de: {
-        slug: 'titan-linsenkopfschraube-innensechskant-m4',
+        slug: 'agb',
         markdown: d96,
       },
       es: {
-        slug: 'tornillo-titanio-cabeza-abombada-allen-m4',
+        slug: 'terminos-y-condiciones',
         markdown: d97,
       },
       fr: {
-        slug: 'vis-titane-tete-bombee-six-pans-creux-m4',
+        slug: 'conditions-generales',
         markdown: d98,
       },
     },
   },
   {
     kind: 'product',
-    slug: 'titanium-button-head-torx-screw-m3',
+    slug: 'titanium-button-head-hex-screw-m4',
     markdown: d103,
     translations: {
       de: {
-        slug: 'titan-linsenkopfschraube-torx-m3',
+        slug: 'titan-linsenkopfschraube-innensechskant-m4',
         markdown: d100,
       },
       es: {
-        slug: 'tornillo-titanio-cabeza-abombada-torx-m3',
+        slug: 'tornillo-titanio-cabeza-abombada-allen-m4',
         markdown: d101,
       },
       fr: {
-        slug: 'vis-titane-tete-bombee-torx-m3',
+        slug: 'vis-titane-tete-bombee-six-pans-creux-m4',
         markdown: d102,
       },
     },
   },
   {
     kind: 'product',
-    slug: 'titanium-countersunk-flat-screw-m6',
+    slug: 'titanium-button-head-torx-screw-m3',
     markdown: d107,
     translations: {
       de: {
-        slug: 'titan-senkschraube-m6',
+        slug: 'titan-linsenkopfschraube-torx-m3',
         markdown: d104,
       },
       es: {
-        slug: 'tornillo-titanio-cabeza-avellanada-m6',
+        slug: 'tornillo-titanio-cabeza-abombada-torx-m3',
         markdown: d105,
       },
       fr: {
-        slug: 'vis-titane-tete-fraisee-m6',
+        slug: 'vis-titane-tete-bombee-torx-m3',
         markdown: d106,
       },
     },
   },
   {
     kind: 'product',
-    slug: 'titanium-hex-head-flange-bolt-m8',
+    slug: 'titanium-countersunk-flat-screw-m6',
     markdown: d111,
     translations: {
       de: {
-        slug: 'titan-sechskantschraube-mit-flansch-m8',
+        slug: 'titan-senkschraube-m6',
         markdown: d108,
       },
       es: {
-        slug: 'tornillo-titanio-cabeza-hexagonal-con-brida-m8',
+        slug: 'tornillo-titanio-cabeza-avellanada-m6',
         markdown: d109,
       },
       fr: {
-        slug: 'vis-titane-tete-hexagonale-a-embase-m8',
+        slug: 'vis-titane-tete-fraisee-m6',
         markdown: d110,
       },
     },
   },
   {
     kind: 'product',
-    slug: 'titanium-shoulder-screw-m6',
+    slug: 'titanium-hex-head-flange-bolt-m8',
     markdown: d115,
     translations: {
       de: {
-        slug: 'titan-passschraube-m6',
+        slug: 'titan-sechskantschraube-mit-flansch-m8',
         markdown: d112,
       },
       es: {
-        slug: 'tornillo-titanio-de-hombro-m6',
+        slug: 'tornillo-titanio-cabeza-hexagonal-con-brida-m8',
         markdown: d113,
       },
       fr: {
-        slug: 'vis-titane-a-epaulement-m6',
+        slug: 'vis-titane-tete-hexagonale-a-embase-m8',
         markdown: d114,
       },
     },
   },
   {
     kind: 'product',
-    slug: 'titanium-socket-head-cap-screw-m5',
+    slug: 'titanium-shoulder-screw-m6',
     markdown: d119,
     translations: {
       de: {
-        slug: 'titan-zylinderschraube-innensechskant-m5',
+        slug: 'titan-passschraube-m6',
         markdown: d116,
       },
       es: {
-        slug: 'tornillo-titanio-cabeza-cilindrica-allen-m5',
+        slug: 'tornillo-titanio-de-hombro-m6',
         markdown: d117,
       },
       fr: {
-        slug: 'vis-titane-tete-cylindrique-six-pans-creux-m5',
+        slug: 'vis-titane-a-epaulement-m6',
         markdown: d118,
+      },
+    },
+  },
+  {
+    kind: 'product',
+    slug: 'titanium-socket-head-cap-screw-m5',
+    markdown: d123,
+    translations: {
+      de: {
+        slug: 'titan-zylinderschraube-innensechskant-m5',
+        markdown: d120,
+      },
+      es: {
+        slug: 'tornillo-titanio-cabeza-cilindrica-allen-m5',
+        markdown: d121,
+      },
+      fr: {
+        slug: 'vis-titane-tete-cylindrique-six-pans-creux-m5',
+        markdown: d122,
       },
     },
   },
   {
     kind: 'tool',
     slug: 'fastener-calculators',
-    markdown: d123,
+    markdown: d127,
     translations: {
       de: {
         slug: 'schraubenrechner',
-        markdown: d120,
+        markdown: d124,
       },
       es: {
         slug: 'calculadoras-de-fijaciones',
-        markdown: d121,
+        markdown: d125,
       },
       fr: {
         slug: 'calculateurs-de-fixations',
-        markdown: d122,
+        markdown: d126,
       },
     },
   },

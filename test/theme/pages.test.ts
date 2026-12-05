@@ -112,6 +112,12 @@ describe('the commerce theme', () => {
       locale: 'de',
       translationGroup: collection.translationGroup,
     });
+    await createContent({
+      kind: 'collection',
+      title: 'Hex socket screws',
+      slug: 'hex-socket-screws',
+      body: 'Driven by a hex key along the axis.',
+    });
 
     const product = await createContent({
       kind: 'product',
@@ -119,7 +125,12 @@ describe('the commerce theme', () => {
       slug: 'titanium-socket-head-cap-screw-m5',
       frontmatter: [
         'description: A Grade 5 titanium M5 cap screw in two lengths.',
-        'collection: socket-head-cap-screws',
+        // The first names no published collection: the breadcrumb goes
+        // through the first that is.
+        'collections:',
+        '  - no-such-collection',
+        '  - socket-head-cap-screws',
+        '  - hex-socket-screws',
         'facets:',
         '  Head type: Socket head cap',
         '  Thread: M5 × 0.8',
@@ -140,7 +151,8 @@ describe('the commerce theme', () => {
       locale: 'de',
       translationGroup: product.translationGroup,
       frontmatter: [
-        'collection: zylinderschrauben',
+        'collections:',
+        '  - zylinderschrauben',
         'facets:',
         '  Kopfform: Zylinderkopf',
         '  Gewinde: M5 × 0,8',
@@ -330,7 +342,8 @@ describe('the commerce theme', () => {
       slug: 'schraube-ohne-groessenangabe',
       locale: 'de',
       frontmatter: [
-        'collection: sonderfaelle',
+        'collections:',
+        '  - sonderfaelle',
         'facets:',
         '  Gewinde: M6',
       ].join('\n'),
@@ -341,7 +354,8 @@ describe('the commerce theme', () => {
       slug: 'schraube-mit-groessenangabe',
       locale: 'de',
       frontmatter: [
-        'collection: sonderfaelle',
+        'collections:',
+        '  - sonderfaelle',
         'facets:',
         '  size: M5',
         '  first: A',
@@ -405,13 +419,13 @@ describe('the commerce theme', () => {
       expect(html).toContain('EN 10204 3.1');
     });
 
-    it('names its collection in the breadcrumb and above the title', async () => {
+    it('links every collection it is in above the title, in its order', async () => {
       const { html } = await page(CAP_SCREW);
 
       expect(html).toContain(
-        '<a href="/collections/socket-head-cap-screws">Socket head cap screws</a>',
+        '<p class="eyebrow"><a href="/collections/socket-head-cap-screws">Socket head cap screws</a><span aria-hidden="true"> · </span><a href="/collections/hex-socket-screws">Hex socket screws</a></p>',
       );
-      expect(html).toContain('<p class="eyebrow">Socket head cap screws</p>');
+      expect(html).not.toContain('no-such-collection');
     });
 
     it('links to the industry pages written about it', async () => {
@@ -792,7 +806,7 @@ describe('the commerce theme', () => {
       );
     }
 
-    it('leads to a product through the catalogue and its collection', async () => {
+    it('leads to a product through the catalogue and the first published collection it is in', async () => {
       expect(await trail(CAP_SCREW)).toEqual([
         '/ Home',
         '/products Products',
@@ -832,6 +846,13 @@ describe('the commerce theme', () => {
   });
 
   describe('a collection page', () => {
+    it('lists a product that names it after another collection', async () => {
+      const { status, html } = await page('/collections/hex-socket-screws');
+
+      expect(status).toBe(200);
+      expect(html).toContain(`href="${CAP_SCREW}"`);
+    });
+
     it('lists the products that name it, and no others', async () => {
       const { status, html } = await page(
         '/collections/socket-head-cap-screws',

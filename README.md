@@ -45,7 +45,7 @@ Nundar is not a second application beside Mallok. A shop is a Mallok site with a
 | **Shop plugin** | `src/plugins/shop/` | Variants, prices per currency, stock, minimum order quantities, the cart, the cart sent as an inquiry, exchange-rate repricing, shipping zones, checkout with Stripe, orders and their emails |
 | **Commerce theme** | `src/theme/` | How the home page, the specification finder and the product, application, collection, case study, question, reference, cart, checkout and order pages look, in four languages |
 | **Editorial theme** | `src/theme-editorial/` | The same pages drawn the opposite way — see [Themes](#themes) |
-| **Sample content** | `content/`, `seed/`, `site.json` | A titanium fastener catalogue in four languages: six products in five collections, five industry pages, four case studies, questions and answers, reference pages, and the site's own copy |
+| **Sample content** | `content/`, `seed/`, `site.json` | A titanium fastener catalogue in four languages: six products in six collections, two of them in two, five industry pages, four case studies, questions and answers, reference pages, and the site's own copy |
 | **Starter** | `src/starter/` | The same sample, offered by Mallok's first-run wizard to a newly deployed site |
 
 Mallok provides everything else: content and its editor, languages and `hreflang`, the sitemap, the admin and sign-in, media, the edge cache, email. That boundary is deliberate — commerce logic lives only in the plugin, and nothing about pages is reimplemented here.
