@@ -5,7 +5,8 @@ slug: tornillo-titanio-cabeza-avellanada-m6
 cover: images/cover.jpg
 gallery:
   - images/cover.jpg
-collection: tornillos-de-cabeza-avellanada
+collections:
+  - tornillos-de-cabeza-avellanada
 facets:
   Tipo de cabeza: Avellanada
   Rosca: M6 × 1,0

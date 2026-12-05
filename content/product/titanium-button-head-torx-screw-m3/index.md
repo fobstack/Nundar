@@ -4,7 +4,8 @@ description: M3 × 0.5 button head Torx screw in Grade 5 titanium, 10 mm long, f
 cover: images/cover.jpg
 gallery:
   - images/cover.jpg
-collection: button-head-screws
+collections:
+  - button-head-screws
 facets:
   Head type: Button head
   Thread: M3 × 0.5

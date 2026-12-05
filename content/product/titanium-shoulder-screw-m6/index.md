@@ -4,7 +4,8 @@ description: M6 × 1.0 titanium shoulder screw with a precision ground Ø8 mm sh
 cover: images/cover.jpg
 gallery:
   - images/cover.jpg
-collection: shoulder-screws
+collections:
+  - shoulder-screws
 facets:
   Head type: Shoulder
   Thread: M6 × 1.0

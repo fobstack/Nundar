@@ -5,7 +5,8 @@ slug: tornillo-titanio-cabeza-abombada-torx-m3
 cover: images/cover.jpg
 gallery:
   - images/cover.jpg
-collection: tornillos-de-cabeza-abombada
+collections:
+  - tornillos-de-cabeza-abombada
 facets:
   Tipo de cabeza: Abombada
   Rosca: M3 × 0,5

@@ -5,7 +5,8 @@ slug: titan-passschraube-m6
 cover: images/cover.jpg
 gallery:
   - images/cover.jpg
-collection: passschrauben
+collections:
+  - passschrauben
 facets:
   Kopfform: Passschulter
   Gewinde: M6 × 1,0

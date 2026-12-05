@@ -5,7 +5,8 @@ slug: vis-titane-tete-fraisee-m6
 cover: images/cover.jpg
 gallery:
   - images/cover.jpg
-collection: vis-a-tete-fraisee
+collections:
+  - vis-a-tete-fraisee
 facets:
   Type de tête: Tête fraisée
   Filetage: M6 × 1,0

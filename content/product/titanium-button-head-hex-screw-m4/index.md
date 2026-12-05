@@ -4,7 +4,9 @@ description: M4 × 0.7 button head screw in Grade 5 titanium with a hex socket d
 cover: images/cover.jpg
 gallery:
   - images/cover.jpg
-collection: button-head-screws
+collections:
+  - button-head-screws
+  - hex-socket-screws
 facets:
   Head type: Button head
   Thread: M4 × 0.7
