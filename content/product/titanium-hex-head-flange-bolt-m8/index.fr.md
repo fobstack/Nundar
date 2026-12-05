@@ -5,7 +5,8 @@ slug: vis-titane-tete-hexagonale-a-embase-m8
 cover: images/cover.jpg
 gallery:
   - images/cover.jpg
-collection: vis-a-tete-hexagonale
+collections:
+  - vis-a-tete-hexagonale
 facets:
   Type de tête: Tête hexagonale
   Filetage: M8 × 1,25

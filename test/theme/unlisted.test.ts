@@ -53,7 +53,8 @@ describe('a site with no list of products', () => {
       title: 'Unlisted screw',
       slug: 'unlisted-screw',
       frontmatter: [
-        'collection: cap-screws',
+        'collections:',
+        '  - cap-screws',
         'facets:',
         '  Thread: M5 × 0.8',
       ].join('\n'),

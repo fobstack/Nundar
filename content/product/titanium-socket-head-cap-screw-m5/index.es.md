@@ -7,7 +7,9 @@ gallery:
   - images/cover.jpg
   - images/set.jpg
   - images/single.jpg
-collection: tornillos-de-cabeza-cilindrica-allen
+collections:
+  - tornillos-de-cabeza-cilindrica-allen
+  - tornillos-de-hexagono-interior
 facets:
   Tipo de cabeza: Cilíndrica Allen
   Rosca: M5 × 0,8

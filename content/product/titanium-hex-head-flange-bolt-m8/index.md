@@ -4,7 +4,8 @@ description: M8 × 1.25 hex head flange bolt in Grade 5 titanium, 30 mm long and
 cover: images/cover.jpg
 gallery:
   - images/cover.jpg
-collection: hex-head-screws
+collections:
+  - hex-head-screws
 facets:
   Head type: Hex head
   Thread: M8 × 1.25

@@ -5,7 +5,9 @@ slug: titan-linsenkopfschraube-innensechskant-m4
 cover: images/cover.jpg
 gallery:
   - images/cover.jpg
-collection: linsenkopfschrauben
+collections:
+  - linsenkopfschrauben
+  - innensechskantschrauben
 facets:
   Kopfform: Linsenkopf
   Gewinde: M4 × 0,7

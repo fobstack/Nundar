@@ -6,7 +6,9 @@ gallery:
   - images/cover.jpg
   - images/set.jpg
   - images/single.jpg
-collection: socket-head-cap-screws
+collections:
+  - socket-head-cap-screws
+  - hex-socket-screws
 facets:
   Head type: Socket head cap
   Thread: M5 × 0.8

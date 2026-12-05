@@ -4,7 +4,8 @@ description: M6 × 1.0 flat countersunk screw in commercially pure Grade 2 titan
 cover: images/cover.jpg
 gallery:
   - images/cover.jpg
-collection: countersunk-screws
+collections:
+  - countersunk-screws
 facets:
   Head type: Countersunk
   Thread: M6 × 1.0
