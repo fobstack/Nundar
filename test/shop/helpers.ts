@@ -428,6 +428,13 @@ export async function outboxRows(): Promise<OutboxEntry[]> {
  * Counted on the prototypes the real objects share: a statement's own
  * execution, and the database's batch. A batch is one call however many
  * statements it carries, which is the unit a round trip is measured in.
+ *
+ * Mallok's record of a cache purge is left out. Mallok gathers two seconds
+ * of purges into one call and then writes how it went to its `site` row, on
+ * a timer of its own: the write belongs to whatever queued a purge up to two
+ * seconds earlier — a test's set-up, the test before — and lands in any
+ * count that happens to be running then. On CI that made a cart page's three
+ * round trips four, once in a while (`test/shop/count-d1-calls.test.ts`).
  */
 export async function countD1Calls(
   work: () => Promise<unknown>,
@@ -436,21 +443,61 @@ export async function countD1Calls(
     db().prepare('SELECT 1'),
   ) as D1PreparedStatement;
   const databasePrototype = Object.getPrototypeOf(db()) as D1Database;
-  const spies = [
-    vi.spyOn(databasePrototype, 'batch'),
+  const realPrepare = databasePrototype.prepare;
+  const realBind = statementPrototype.bind;
+  // A bound statement is a new object: the mark has to follow it.
+  const purgeRecord = new WeakSet<object>();
+  const marking = [
+    vi.spyOn(databasePrototype, 'prepare').mockImplementation(function (
+      this: D1Database,
+      sql: string,
+    ) {
+      const statement = realPrepare.call(this, sql);
+      if (MALLOK_PURGE_RECORD.test(sql)) {
+        purgeRecord.add(statement);
+      }
+      return statement;
+    }),
+    vi.spyOn(statementPrototype, 'bind').mockImplementation(function (
+      this: D1PreparedStatement,
+      ...values: unknown[]
+    ) {
+      const bound = realBind.apply(this, values);
+      if (purgeRecord.has(this)) {
+        purgeRecord.add(bound);
+      }
+      return bound;
+    }),
+  ];
+  const batch = vi.spyOn(databasePrototype, 'batch');
+  const single = [
     vi.spyOn(statementPrototype, 'run'),
     vi.spyOn(statementPrototype, 'all'),
     vi.spyOn(statementPrototype, 'first'),
   ];
   try {
     await work();
-    return spies.reduce((total, spy) => total + spy.mock.calls.length, 0);
+    const batches = batch.mock.calls.filter(
+      ([statements]) =>
+        !statements.every((statement) => purgeRecord.has(statement)),
+    ).length;
+    return single.reduce(
+      (total, spy) =>
+        total +
+        spy.mock.contexts.filter(
+          (statement) => !purgeRecord.has(statement as object),
+        ).length,
+      batches,
+    );
   } finally {
-    for (const spy of spies) {
+    for (const spy of [...marking, batch, ...single]) {
       spy.mockRestore();
     }
   }
 }
+
+/** The statements Mallok writes how a purge went with. */
+const MALLOK_PURGE_RECORD = /^UPDATE site SET last_purge_failure\b/;
 
 /**
  * Signs a webhook body the way Stripe does: HMAC-SHA256 over
