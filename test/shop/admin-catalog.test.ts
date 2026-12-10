@@ -39,6 +39,9 @@ const choicesOf = (field: string): readonly string[] => {
 const BADGE_VALUES: Readonly<Record<string, readonly string[]>> = {
   'panels.variants.values.stock_policy.': choicesOf('stock_policy'),
   'panels.variants.values.status.': choicesOf('status'),
+  // `p_shop_variant_admin` lists the same columns of the same table.
+  'panels.skus.values.stock_policy.': choicesOf('stock_policy'),
+  'panels.skus.values.status.': choicesOf('status'),
   'panels.inquiries.values.status.': INQUIRY_STATUSES,
   'panels.orders.values.status.': ORDER_STATUSES,
   'panels.refused-payments.values.order_status.': ORDER_STATUSES,
