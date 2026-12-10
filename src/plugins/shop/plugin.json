@@ -251,6 +251,127 @@
       }
     },
     {
+      "id": "skus",
+      "label": "SKUs",
+      "type": "table",
+      "table": "p_shop_variant_admin",
+      "columns": [
+        {
+          "field": "sku",
+          "label": "SKU",
+          "sortable": true
+        },
+        {
+          "field": "product",
+          "label": "Product",
+          "sortable": true
+        },
+        {
+          "field": "price",
+          "label": "Base price"
+        },
+        {
+          "field": "stock",
+          "label": "Stock",
+          "sortable": true
+        },
+        {
+          "field": "moq",
+          "label": "Minimum order",
+          "sortable": true
+        },
+        {
+          "field": "stock_policy",
+          "label": "Stock policy",
+          "type": "badge"
+        },
+        {
+          "field": "status",
+          "label": "Status",
+          "type": "badge"
+        },
+        {
+          "field": "updated_at",
+          "label": "Updated",
+          "type": "datetime",
+          "sortable": true
+        }
+      ],
+      "filters": ["status", "stock_policy"],
+      "search": ["sku", "product"],
+      "detail": ["options", "lead_time", "weight_grams", "sort_order"],
+      "orderBy": "updated_at",
+      "related": [
+        {
+          "id": "prices",
+          "label": "Prices",
+          "table": "p_shop_variant_price_admin",
+          "foreignKey": "variant_id",
+          "orderBy": "currency",
+          "columns": [
+            {
+              "field": "currency",
+              "label": "Currency"
+            },
+            {
+              "field": "amount",
+              "label": "Price, each"
+            },
+            {
+              "field": "source",
+              "label": "Set by"
+            },
+            {
+              "field": "updated_at",
+              "label": "Updated",
+              "type": "datetime"
+            }
+          ]
+        },
+        {
+          "id": "ledger",
+          "label": "Stock ledger",
+          "table": "p_shop_variant_ledger_admin",
+          "foreignKey": "variant_id",
+          "orderBy": "created_at",
+          "columns": [
+            {
+              "field": "created_at",
+              "label": "When",
+              "type": "datetime"
+            },
+            {
+              "field": "delta",
+              "label": "Change"
+            },
+            {
+              "field": "reason",
+              "label": "Reason"
+            },
+            {
+              "field": "order_no",
+              "label": "Order"
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "variant_set_stock",
+          "label": "Set stock",
+          "params": {
+            "stock": {
+              "type": "number",
+              "label": "Set stock to",
+              "required": true,
+              "min": 0,
+              "help": "The figure every variant ticked is set to. The difference is recorded in each one's stock ledger. A page says whether a size can be had, never this number."
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "inquiries",
       "label": "Inquiries",
       "type": "table",

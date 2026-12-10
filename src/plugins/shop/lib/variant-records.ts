@@ -129,7 +129,7 @@ function parseOptions(stored: string): Record<string, string> {
  * finish behind it. One that does not happen leaves the pages to expire,
  * and is worth a line in the log, not a failed save.
  */
-function purgeProduct(ctx: PluginContext, group: string): void {
+export function purgeProduct(ctx: PluginContext, group: string): void {
   const failed = (reason: string): void => {
     console.log(JSON.stringify({ event: 'shop_purge_failed', reason }));
   };

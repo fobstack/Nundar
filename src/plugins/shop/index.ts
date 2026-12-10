@@ -45,6 +45,7 @@ import {
   checkStripeSecretKey,
   checkStripeWebhookSecret,
 } from './lib/stripe-check.js';
+import { setVariantStock } from './lib/variant-admin.js';
 import {
   loadVariant,
   onProductDeleted,
@@ -57,6 +58,7 @@ import inquiriesSql from './migrations/0003_inquiries.sql';
 import checkoutSql from './migrations/0004_checkout.sql';
 import storefrontSql from './migrations/0005_storefront.sql';
 import reviewSql from './migrations/0006_review.sql';
+import skusSql from './migrations/0007_skus.sql';
 import manifest from './plugin.json';
 import { cartPage, cartUpdate } from './routes/cart.js';
 import { checkoutPage, checkoutPlace } from './routes/checkout.js';
@@ -102,6 +104,7 @@ export const shop = definePlugin({
     { id: 'plugin:shop:0004_checkout', sql: checkoutSql },
     { id: 'plugin:shop:0005_storefront', sql: storefrontSql },
     { id: 'plugin:shop:0006_review', sql: reviewSql },
+    { id: 'plugin:shop:0007_skus', sql: skusSql },
   ],
   hooks: {
     scheduled,
@@ -159,6 +162,7 @@ export const shop = definePlugin({
     order_fulfil: (ids, ctx, params) => fulfilOrders(ids, ctx, params),
     order_refund: (ids, ctx, params) => refundOrders(ids, ctx, params),
     order_cancel: (ids, ctx, params) => cancelOrders(ids, ctx, params),
+    variant_set_stock: (ids, ctx, params) => setVariantStock(ids, ctx, params),
     payment_refund: (ids, ctx, params) =>
       refundRefusedPayments(ids, ctx, params),
   },
