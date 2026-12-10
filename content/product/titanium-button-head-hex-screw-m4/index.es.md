@@ -5,7 +5,9 @@ slug: tornillo-titanio-cabeza-abombada-allen-m4
 cover: images/cover.jpg
 gallery:
   - images/cover.jpg
-collection: tornillos-de-cabeza-abombada
+collections:
+  - tornillos-de-cabeza-abombada
+  - tornillos-de-hexagono-interior
 facets:
   Tipo de cabeza: Abombada
   Rosca: M4 × 0,7

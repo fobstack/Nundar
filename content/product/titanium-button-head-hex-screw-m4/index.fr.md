@@ -5,7 +5,9 @@ slug: vis-titane-tete-bombee-six-pans-creux-m4
 cover: images/cover.jpg
 gallery:
   - images/cover.jpg
-collection: vis-a-tete-bombee
+collections:
+  - vis-a-tete-bombee
+  - vis-a-six-pans-creux
 facets:
   Type de tête: Tête bombée
   Filetage: M4 × 0,7

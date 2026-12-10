@@ -5,7 +5,8 @@ slug: titan-linsenkopfschraube-torx-m3
 cover: images/cover.jpg
 gallery:
   - images/cover.jpg
-collection: linsenkopfschrauben
+collections:
+  - linsenkopfschrauben
 facets:
   Kopfform: Linsenkopf
   Gewinde: M3 × 0,5

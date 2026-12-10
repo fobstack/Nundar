@@ -5,7 +5,8 @@ slug: vis-titane-tete-bombee-torx-m3
 cover: images/cover.jpg
 gallery:
   - images/cover.jpg
-collection: vis-a-tete-bombee
+collections:
+  - vis-a-tete-bombee
 facets:
   Type de tête: Tête bombée
   Filetage: M3 × 0,5

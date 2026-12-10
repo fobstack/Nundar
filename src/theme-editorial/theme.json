@@ -40,12 +40,13 @@
           "group": "Specification",
           "help": "The full specification, shown as a table on the product page."
         },
-        "collection": {
-          "type": "reference",
+        "collections": {
+          "type": "reference[]",
           "kind": "collection",
-          "label": "Collection",
+          "label": "Collections",
           "group": "Classification",
-          "help": "Slug of the collection this product is listed in."
+          "help": "Slugs of the collections this product is listed in, one a row. The first is the one its breadcrumb goes through.",
+          "max": 24
         },
         "gallery": {
           "type": "image[]",

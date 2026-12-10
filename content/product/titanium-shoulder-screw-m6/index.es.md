@@ -5,7 +5,8 @@ slug: tornillo-titanio-de-hombro-m6
 cover: images/cover.jpg
 gallery:
   - images/cover.jpg
-collection: tornillos-de-hombro
+collections:
+  - tornillos-de-hombro
 facets:
   Tipo de cabeza: De hombro
   Rosca: M6 × 1,0

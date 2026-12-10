@@ -5,7 +5,8 @@ slug: titan-sechskantschraube-mit-flansch-m8
 cover: images/cover.jpg
 gallery:
   - images/cover.jpg
-collection: sechskantschrauben
+collections:
+  - sechskantschrauben
 facets:
   Kopfform: Sechskantkopf
   Gewinde: M8 × 1,25

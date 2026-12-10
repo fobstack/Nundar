@@ -85,6 +85,24 @@ function mapField(frontmatter: string, name: string): [string, string][] {
   return entries;
 }
 
+/** The entries of a list such as `collections` or `gallery`, in file order. */
+function listField(frontmatter: string, name: string): string[] {
+  const lines = frontmatter.split('\n');
+  const start = lines.indexOf(`${name}:`);
+  const entries: string[] = [];
+  if (start === -1) {
+    return entries;
+  }
+  for (const line of lines.slice(start + 1)) {
+    const match = /^ {2}- (.+)$/.exec(line);
+    if (match?.[1] === undefined) {
+      break;
+    }
+    entries.push(unquote(match[1]));
+  }
+  return entries;
+}
+
 /** The image paths a bundle's front matter and body name. */
 function imagePaths(item: Item): string[] {
   const paths: string[] = [];
@@ -92,17 +110,7 @@ function imagePaths(item: Item): string[] {
   if (cover !== undefined) {
     paths.push(cover);
   }
-  const lines = item.frontmatter.split('\n');
-  const gallery = lines.indexOf('gallery:');
-  if (gallery !== -1) {
-    for (const line of lines.slice(gallery + 1)) {
-      const match = /^ {2}- (.+)$/.exec(line);
-      if (match?.[1] === undefined) {
-        break;
-      }
-      paths.push(unquote(match[1]));
-    }
-  }
+  paths.push(...listField(item.frontmatter, 'gallery'));
   for (const match of item.body.matchAll(/!\[[^\]]*\]\(([^)\s]+)/g)) {
     if (match[1] !== undefined) {
       paths.push(match[1]);
@@ -236,11 +244,23 @@ describe('sample content', () => {
         { fields?: Record<string, { type: string; kind?: string }> }
       >;
     };
-    const references: Record<string, Record<string, string>> = {};
+    // A `reference[]` is checked slug by slug: one dead entry loses its link
+    // as quietly as a dead single reference does.
+    const references: Record<
+      string,
+      Record<string, { kind: string; list: boolean }>
+    > = {};
     for (const [kind, definition] of Object.entries(theme.kinds)) {
       for (const [field, declared] of Object.entries(definition.fields ?? {})) {
-        if (declared.type === 'reference' && declared.kind !== undefined) {
-          references[kind] = { ...references[kind], [field]: declared.kind };
+        const list = declared.type === 'reference[]';
+        if (
+          (list || declared.type === 'reference') &&
+          declared.kind !== undefined
+        ) {
+          references[kind] = {
+            ...references[kind],
+            [field]: { kind: declared.kind, list },
+          };
         }
       }
     }
@@ -252,23 +272,27 @@ describe('sample content', () => {
 
     let checked = 0;
     for (const item of items) {
-      for (const [field, targetKind] of Object.entries(
+      for (const [field, declared] of Object.entries(
         references[item.kind] ?? {},
       )) {
-        const target = item.fields.get(field);
-        if (target === undefined) {
-          continue;
+        const single = item.fields.get(field);
+        const targets = declared.list
+          ? listField(item.frontmatter, field)
+          : single === undefined
+            ? []
+            : [single];
+        for (const target of targets) {
+          assert.ok(
+            items.some(
+              (other) =>
+                other.kind === declared.kind &&
+                other.locale === item.locale &&
+                other.slug === target,
+            ),
+            `${item.kind}/${item.bundle} (${item.locale}) names ${field}: ${target}, but no ${declared.kind} has that slug in "${item.locale}"`,
+          );
+          checked += 1;
         }
-        assert.ok(
-          items.some(
-            (other) =>
-              other.kind === targetKind &&
-              other.locale === item.locale &&
-              other.slug === target,
-          ),
-          `${item.kind}/${item.bundle} (${item.locale}) names ${field}: ${target}, but no ${targetKind} has that slug in "${item.locale}"`,
-        );
-        checked += 1;
       }
     }
     assert.ok(checked > 0);
@@ -282,6 +306,31 @@ describe('sample content', () => {
       assert.ok(
         item.fields.has('product'),
         `application/${item.bundle} (${item.locale}) names no product`,
+      );
+    }
+  });
+
+  it('lists every product in a collection, and some in more than one', async () => {
+    // The sample is where a product in several collections is seen on a
+    // page: smoke:shop follows it there.
+    const site = await readSite();
+    const items = await loadItems(site.defaultLocale);
+    const products = items.filter((item) => item.kind === 'product');
+
+    for (const item of products) {
+      assert.ok(
+        listField(item.frontmatter, 'collections').length > 0,
+        `product/${item.bundle} (${item.locale}) is in no collection`,
+      );
+    }
+    for (const locale of site.locales) {
+      assert.ok(
+        products.some(
+          (item) =>
+            item.locale === locale &&
+            listField(item.frontmatter, 'collections').length > 1,
+        ),
+        `no product in "${locale}" is in more than one collection`,
       );
     }
   });

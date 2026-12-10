@@ -12,8 +12,13 @@
 {% assign shots = content.frontmatter.gallery %}
 {% assign pictures = 0 %}
 {% for path in shots %}{% if content.images[path] %}{% assign pictures = pictures | plus: 1 %}{% endif %}{% endfor %}
+{%- comment -%}
+  A product may be listed in several collections: the trail goes through the
+  first that is published, and the line above its name links every one.
+{%- endcomment -%}
+{% assign collections = content.refs.collections %}
 <article class="shell">
-  <div class="lead-in">{% render "partials/crumbs", via: content.refs.collection %}</div>
+  <div class="lead-in">{% render "partials/crumbs", via: collections.first %}</div>
   <div class="product-head{% if pictures == 0 and content.cover == blank %} plain{% endif %}">
     {% if pictures > 0 %}
     <figure class="gallery" role="group" aria-label="{{ t.gallery }}">
@@ -41,7 +46,7 @@
     {% endif %}
 
     <div>
-      {% if content.refs.collection %}<p class="meta"><a href="{{ content.refs.collection.path }}">{{ content.refs.collection.title }}</a></p>{% endif %}
+      {% if collections.size > 0 %}<p class="meta">{% for collection in collections %}{% unless forloop.first %}<span aria-hidden="true"> · </span>{% endunless %}<a href="{{ collection.path }}">{{ collection.title }}</a>{% endfor %}</p>{% endif %}
       <h1>{{ content.title }}</h1>
       {% if content.description != "" %}<p class="lede">{{ content.description }}</p>{% endif %}
       {% assign facets = content.frontmatter.facets %}
